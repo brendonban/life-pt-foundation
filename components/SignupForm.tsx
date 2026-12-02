@@ -78,10 +78,14 @@ export default function SignupForm({ date }: { date: string }) {
         {done.emailed ? <>We&apos;ve sent a confirmation to <b>{done.email}</b>. If you can&apos;t find it, check your spam or promotions folder.</> : <>We&apos;ll be in touch at {done.email}.</>}
       </p>
       {done.bookclub && <p className="note" style={{ margin: '0 auto 18px', maxWidth: 560 }}>📖 You&apos;ve asked to join the Book Club (11am–2pm). Seats are limited, so we&apos;ll confirm your spot by WhatsApp or email.</p>}
-      <Link className="btn btn-ghost" href="/getting-here">How to get there</Link>
+      <p className="note" style={{ margin: '0 auto 18px', maxWidth: 560 }}>💬 For updates and more information, join our WhatsApp group.</p>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
+        <a className="btn" href="https://chat.whatsapp.com/BRGGwtd4i6IDKKhP5xlUI3" target="_blank" rel="noopener noreferrer">Join WhatsApp group</a>
+        <Link className="btn btn-ghost" href="/getting-here">How to get there</Link>
+      </div>
     </div>
   );
-
+  
   return (
     <form className="card form-card" id="regForm" ref={form} noValidate onSubmit={submit}>
       <Step n={1} title="About you" />
